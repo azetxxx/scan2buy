@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+*.log
+
+# Netlify redirect site: own repo https://github.com/azetxxx/links
+deploy/netlify-redirect/

@@ -1,0 +1,11 @@
+{
+  "name": "scan2buy",
+  "private": true,
+  "description": "Convenience scripts; the bridge lives in server/",
+  "scripts": {
+    "start": "npm run start --prefix server",
+    "start:env": "npm run start:env --prefix server",
+    "tunnel:trycloudflare": "node scripts/cloudflared-tunnel-redirects.mjs --git-push",
+    "tunnel:trycloudflare:no-push": "node scripts/cloudflared-tunnel-redirects.mjs --no-git"
+  }
+}

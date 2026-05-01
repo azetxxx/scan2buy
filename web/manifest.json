@@ -1,0 +1,9 @@
+{
+  "name": "Scan2Buy",
+  "short_name": "Scan2Buy",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0f172a",
+  "description": "Scan QR codes into your Bring shopping list."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "scan2buy-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Private bridge: HTTP + Bring (unofficial client)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:env": "node --env-file=.env server.mjs"
+  },
+  "dependencies": {
+    "bring-shopping": "^2.0.1"
+  }
+}

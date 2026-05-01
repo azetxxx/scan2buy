@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Scan2Buy</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="manifest" href="./manifest.json" />
+  </head>
+  <body>
+    <main class="wrap scan-app">
+      <header class="top-bar">
+        <span class="brand">Scan2Buy</span>
+        <nav class="seg" aria-label="App">
+          <span class="seg-item seg-item-active" aria-current="page" title="Scanner">📷</span>
+          <a class="seg-item seg-item-link" href="./qr-generator/" title="Labels">🏷</a>
+        </nav>
+        <button type="button" class="icon-btn-head" id="toggleSettings" aria-label="Settings" title="Settings">⚙</button>
+      </header>
+
+      <div class="pill-bar" aria-live="polite">
+        <span id="bridgePill" class="pill pill-muted" title="Bring bridge">●</span>
+        <span id="cameraPill" class="pill pill-muted" title="Camera">●</span>
+        <button type="button" class="icon-btn-head icon-btn-ghost" id="recheckBridge" aria-label="Refresh">↻</button>
+      </div>
+
+      <p id="globalStatus" class="toast" role="status" aria-live="polite"></p>
+
+      <div class="scan-stage">
+        <div id="reader" class="reader" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <dialog id="confirmDialog" class="confirm-modal" aria-labelledby="confirmTitle">
+      <div class="confirm-modal-panel preview-sheet" role="document">
+        <h2 id="confirmTitle" class="confirm-modal-title">Add to Bring?</h2>
+        <div class="preview-head">
+          <span class="preview-name" id="pvName"></span>
+          <span class="preview-spec" id="pvSpec"></span>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-block primary" id="sendBring">✓ Add to list</button>
+          <button type="button" class="btn btn-block" id="discardPreview">↩ Scan again</button>
+        </div>
+        <p class="preview-status" id="sendStatus" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <dialog id="settingsDialog" class="settings-modal" aria-labelledby="settingsTitle">
+      <div class="settings-modal-panel panel sheet">
+        <div class="settings-modal-head">
+          <h2 id="settingsTitle" class="settings-modal-title">Settings</h2>
+          <button type="button" class="icon-btn-head modal-close-btn" id="closeSettings" aria-label="Close">×</button>
+        </div>
+        <label class="field field-compact">
+          <span>Secret key</span>
+          <input id="apiKey" type="password" autocomplete="off" />
+        </label>
+        <p class="field-note">
+          The key is stored on your phone. It authorizes the bridge; Bring! credentials stay on the server.
+        </p>
+        <label class="field field-compact">
+          <span>Service URL</span>
+          <input id="bridgeUrl" type="url" inputmode="url" autocomplete="off" />
+        </label>
+        <p id="bridgeUrlHelp" class="field-hint"></p>
+        <label class="field field-compact">
+          <span>QR / link base (optional)</span>
+          <input
+            id="qrBaseUrl"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            placeholder="https://s.az-studio.pro"
+          />
+        </label>
+        <button type="button" class="btn btn-block primary" id="saveSettings">Save</button>
+      </div>
+    </dialog>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

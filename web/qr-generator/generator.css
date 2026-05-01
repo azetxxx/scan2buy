@@ -1,0 +1,257 @@
+:root {
+  color-scheme: dark light;
+  --bg: #0b1220;
+  --card: #121c2f;
+  --text: #e8eefc;
+  --muted: #9fb0d0;
+  --accent: #38bdf8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f6fb;
+    --card: #fff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0284c7;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.seg {
+  display: flex;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 90%, var(--bg));
+  padding: 0.2rem;
+  gap: 0.15rem;
+}
+
+.seg-item {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.seg-item-active {
+  background: color-mix(in oklab, var(--accent) 22%, var(--card));
+}
+
+.seg-item-link {
+  opacity: 0.85;
+}
+
+.toast {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  min-height: 0;
+}
+
+.toast:empty {
+  display: none;
+}
+
+.print-area {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* Sized in px/rem — avoid transform:scale on the sheet (breaks canvas bitmap scaling on mobile). */
+.sheet-outer {
+  width: min(92vw, 22rem);
+  aspect-ratio: 30 / 40;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.sheet {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.label {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #fff;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Hidden buffer for qrcode + drawPortraitLabel (same as export). */
+.qr-source-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 410px;
+  height: 410px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.label-preview-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.form-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-compact input,
+.form-compact textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--muted) 38%, transparent);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+#qty {
+  max-width: 100%;
+}
+
+.btn-icon {
+  min-width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--muted) 35%, transparent);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.export-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.btn {
+  border: 1px solid color-mix(in oklab, var(--muted) 38%, transparent);
+  background: var(--card);
+  color: var(--text);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-accent {
+  border-color: transparent;
+  background: var(--accent);
+  color: #04121f;
+}
+
+.btn small {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 500;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .sheet-outer {
+    width: 30mm !important;
+    height: 40mm !important;
+  }
+
+  .sheet {
+    transform: none !important;
+  }
+
+  @page {
+    size: 30mm 40mm;
+    margin: 0;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://127.0.0.1:8788/health)",
+      "Bash(git -C /Users/almaco/.openclaw/workspace/20_projects/scan2buy/deploy/netlify-redirect remote get-url origin)",
+      "Read(//Users/almaco/.ssh/**)"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Scan2Buy · Labels</title>
+    <link rel="stylesheet" href="./generator.css" />
+  </head>
+  <body>
+    <div class="no-print app">
+      <header class="top-bar">
+        <span class="brand">Labels</span>
+        <nav class="seg" aria-label="App">
+          <a class="seg-item seg-item-link" href="../" title="Scanner">📷</a>
+          <span class="seg-item seg-item-active" aria-current="page" title="Labels">🏷</span>
+        </nav>
+      </header>
+
+      <p id="toast" class="toast" role="status"></p>
+
+      <div class="print-area" aria-label="Preview">
+        <div class="sheet-outer">
+          <div class="sheet">
+            <div class="label" id="label">
+              <!-- Bitmap source for QR + export; not shown (preview is the composite image). -->
+              <canvas id="qrCanvas" class="qr-source-canvas" width="410" height="410" aria-hidden="true"></canvas>
+              <img
+                id="labelPreview"
+                class="label-preview-img"
+                alt=""
+                hidden
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="form" class="form-compact">
+        <input id="itemId" type="text" required maxlength="200" placeholder="Item" autocomplete="off" />
+        <div class="row-2">
+          <label class="sr-only" for="qty">Qty</label>
+          <input id="qty" type="number" min="1" max="999" value="1" title="Quantity" />
+          <button type="submit" class="btn-icon" id="btnPreview" aria-label="Update preview" title="Preview">↻</button>
+        </div>
+        <textarea id="notes" rows="2" maxlength="500" placeholder="Details (size, type…)"></textarea>
+      </form>
+
+      <div class="export-bar">
+        <button type="button" class="btn btn-accent btn-block" id="btnExportJpeg" aria-label="Save JPEG">
+          🖼 Save JPEG <small>(30×40 mm, rotated)</small>
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="./generator.js"></script>
+  </body>
+</html>
